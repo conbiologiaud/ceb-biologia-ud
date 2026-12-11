@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEB | Consejo Estudiantil de Biología - UD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            bio: { DEFAULT: '#3EB370', dark: '#247A48', light: '#EAF7F0' },
+            rana: { DEFAULT: '#97B853', dark: '#6E8B34', light: '#F4F8EC' },
+            fogata: { DEFAULT: '#E8632A', dark: '#C44A17', light: '#FDF0EA' },
+            pizarra: { DEFAULT: '#333034', soft: '#524E54' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #F8FAF9; color: #262427; }
+    .tab-panel { display: none; animation: fadeIn 0.22s ease-out; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- BARRA SUPERIOR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="cambiarSeccion('noticias')">
+        <img id="header-logo-ceb" alt="Logo CEB" class="w-11 h-11 rounded-full object-cover border-2 border-rana shadow-sm bg-pizarra"
+             onerror="this.style.display='none'; document.getElementById('fallback-logo-ceb').style.display='flex';" />
+        <div id="fallback-logo-ceb" class="hidden w-11 h-11 rounded-full bg-pizarra text-rana font-extrabold text-xs items-center justify-center border-2 border-rana">CEB</div>
+        <div>
+          <span id="header-titulo" class="block font-extrabold text-base sm:text-lg text-pizarra leading-tight">Consejo Estudiantil de Biología</span>
+          <span id="header-subtitulo" class="block text-xs font-medium text-bio-dark">Universidad Distrital FJC</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <img id="header-logo-bio" alt="Logo Biología UD" class="w-10 h-10 rounded-full object-cover border border-bio/40 hidden sm:block"
+             onerror="this.style.display='none';" />
+        <button onclick="cambiarSeccion('contacto')" class="bg-fogata hover:bg-fogata-dark text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition shadow-sm">
+          Escríbenos
+        </button>
+      </div>
+    </div>
+
+    <!-- MENU DE NAVEGACION RESPONSIVO (DESLIZABLE EN CELULAR) -->
+    <nav class="bg-bio-dark text-white">
+      <div class="max-w-6xl mx-auto px-2 flex overflow-x-auto no-scrollbar">
+        <button data-tab="noticias" onclick="cambiarSeccion('noticias')" class="nav-btn active-nav shrink-0 px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-4 border-fogata bg-white/10 transition">
+          Inicio y Noticias
+        </button>
+        <button data-tab="mapa" onclick="cambiarSeccion('mapa')" class="nav-btn shrink-0 px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-4 border-transparent hover:bg-white/10 transition">
+          Mapa y Jerarquía UD
+        </button>
+        <button data-tab="mesas" onclick="cambiarSeccion('mesas')" class="nav-btn shrink-0 px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-4 border-transparent hover:bg-white/10 transition">
+          Mesas de Trabajo
+        </button>
+        <button data-tab="encuestas" onclick="cambiarSeccion('encuestas')" class="nav-btn shrink-0 px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-4 border-transparent hover:bg-white/10 transition">
+          Encuestas
+        </button>
+        <button data-tab="faqs" onclick="cambiarSeccion('faqs')" class="nav-btn shrink-0 px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-4 border-transparent hover:bg-white/10 transition">
+          Preguntas Frecuentes
+        </button>
+        <button data-tab="contacto" onclick="cambiarSeccion('contacto')" class="nav-btn shrink-0 px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-4 border-transparent hover:bg-white/10 transition">
+          Contacto
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- SECCION 1: INICIO Y NOTICIAS -->
+    <section id="sec-noticias" class="tab-panel active space-y-6">
+      <!-- HERO -->
+      <div class="rounded-2xl bg-gradient-to-br from-pizarra via-pizarra-soft to-bio-dark text-white p-6 sm:p-8 shadow-md relative overflow-hidden">
+        <div class="relative z-10 flex flex-col md:flex-row items-center gap-6">
+          <div class="flex items-center gap-3 shrink-0">
+            <img id="hero-logo-ceb" alt="CEB" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-4 border-rana shadow-lg bg-pizarra" onerror="this.style.display='none'" />
+            <img id="hero-logo-bio" alt="Biología UD" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-4 border-bio shadow-lg bg-white" onerror="this.style.display='none'" />
+          </div>
+          <div class="text-center md:text-left space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-fogata text-white text-xs font-bold tracking-wide uppercase">Portal Estudiantil Oficial</span>
+            <h1 id="hero-titulo" class="text-2xl sm:text-3xl font-extrabold tracking-tight">Consejo Estudiantil de Biología</h1>
+            <p id="hero-desc" class="text-sm sm:text-base text-slate-200 max-w-2xl"></p>
+            <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-2.5">
+              <button onclick="cambiarSeccion('mapa')" class="bg-bio hover:bg-bio-dark text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">
+                Explorar Jerarquía UD
+              </button>
+              <button onclick="cambiarSeccion('encuestas')" class="bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition">
+                Participar en Encuestas
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LISTADO DE NOTICIAS -->
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-extrabold text-pizarra">Boletín y Noticias Recientes</h2>
+        <span class="text-xs font-semibold text-bio-dark bg-bio-light px-3 py-1 rounded-full">Actualizado</span>
+      </div>
+      <div id="grid-noticias" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- SECCION 2: MAPA JERARQUICO Y DIRECTORIO -->
+    <section id="sec-mapa" class="tab-panel space-y-6">
+      <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-fogata">Estructura Institucional y Estudiantil</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-pizarra">Mapa de Cargos, Funciones y Contactos</h2>
+          <p class="text-sm text-slate-600 mt-1">Conoce quién ocupa cada cargo en la universidad y el programa, qué funciones cumple y cuál es su correo oficial.</p>
+        </div>
+
+        <!-- BUSCADOR Y FILTROS -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="buscador-jerarquia" type="text" oninput="renderizarJerarquia()" placeholder="Buscar por cargo, nombre o función..."
+                 class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-bio" />
+          <div id="filtros-estamento" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- VISUALIZACION JERARQUICA -->
+      <div id="contenedor-jerarquia" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- SECCION 3: MESAS DE TRABAJO -->
+    <section id="sec-mesas" class="tab-panel space-y-6">
+      <div class="bg-rana-light border border-rana/40 p-5 sm:p-6 rounded-2xl">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-pizarra">Mesas de Trabajo y Articulación</h2>
+        <p class="text-sm text-slate-700 mt-1">Espacios abiertos de organización estudiantil para construir soluciones en género, infraestructura, academia y bienestar.</p>
+      </div>
+      <div id="grid-mesas" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- SECCION 4: ENCUESTAS -->
+    <section id="sec-encuestas" class="tab-panel space-y-6">
+      <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-pizarra">Consultas y Encuestas Estudiantiles</h2>
+        <p class="text-sm text-slate-600 mt-1">Tu opinión respalda las posturas del Consejo Estudiantil ante los órganos de dirección.</p>
+      </div>
+      <div id="grid-encuestas" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- SECCION 5: PREGUNTAS FRECUENTES -->
+    <section id="sec-faqs" class="tab-panel space-y-6">
+      <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-pizarra">Preguntas Frecuentes (FAQ)</h2>
+        <p class="text-sm text-slate-600">Guía rápida sobre trámites, conducto regular, salidas de campo y participación estudiantil.</p>
+        <input id="buscador-faq" type="text" oninput="renderizarFaqs()" placeholder="Escribe tu duda (ej. salidas, notas, laboratorios)..."
+               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-bio" />
+      </div>
+      <div id="lista-faqs" class="space-y-3"></div>
+    </section>
+
+    <!-- SECCION 6: CONTACTO -->
+    <section id="sec-contacto" class="tab-panel space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-fogata-light text-fogata-dark text-xs font-bold">Canal Directo</span>
+          <h2 class="text-xl font-extrabold text-pizarra">Comunícate con el CEB</h2>
+          <p class="text-sm text-slate-600">¿Tienes una inquietud académica, propuesta para asamblea o necesitas acompañamiento? Envíanos un mensaje directo.</p>
+
+          <form onsubmit="enviarCorreoContacto(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tu nombre o código (opcional)</label>
+              <input id="contacto-nombre" type="text" placeholder="Ej. Estudiante de 5to semestre"
+                     class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-bio" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Asunto</label>
+              <select id="contacto-asunto" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-bio">
+                <option value="Consulta Académica">Consulta Académica / Conducto Regular</option>
+                <option value="Propuesta Asamblea">Propuesta para Asamblea o Mesa</option>
+                <option value="Reporte Infraestructura">Reporte de Laboratorios o Infraestructura</option>
+                <option value="Otro tema">Otro mensaje al CEB</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Mensaje</label>
+              <textarea id="contacto-mensaje" rows="4" required placeholder="Cuéntanos detalladamente en qué te podemos apoyar..."
+                        class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-bio"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-fogata hover:bg-fogata-dark text-white font-bold py-2.5 rounded-xl text-sm transition shadow-sm">
+              Abrir en mi correo para enviar
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-pizarra text-white p-6 rounded-2xl shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <h3 class="text-lg font-extrabold text-rana">Canales Oficiales del Consejo</h3>
+            <p class="text-sm text-slate-300">También puedes copiar nuestro correo institucional o seguir nuestras redes para enterarte de convocatorias urgentes.</p>
+
+            <div class="p-4 rounded-xl bg-white/10 space-y-2">
+              <span class="text-xs text-slate-300 block">Correo del Consejo Estudiantil:</span>
+              <div class="flex items-center justify-between gap-2">
+                <code id="contacto-correo-texto" class="text-sm font-bold text-bio-light break-all"></code>
+                <button onclick="copiarTexto(DATOS_CEB.config.correo)" class="shrink-0 bg-bio hover:bg-bio-dark text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                  Copiar
+                </button>
+              </div>
+            </div>
+
+            <div id="bloque-redes" class="flex flex-wrap gap-3 pt-2"></div>
+          </div>
+
+          <div class="text-xs text-slate-400 border-t border-white/10 pt-4">
+            Proyecto Curricular de Biología - Facultad de Ciencias y Educación - Universidad Distrital Francisco José de Caldas.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PARA LEER NOTICIA COMPLETA -->
+  <div id="modal-noticia" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs p-4 items-center justify-center" onclick="cerrarModal(event)">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <span id="modal-cat" class="text-xs font-bold px-2.5 py-1 rounded-full bg-bio-light text-bio-dark"></span>
+        <button onclick="document.getElementById('modal-noticia').classList.add('hidden'); document.getElementById('modal-noticia').classList.remove('flex');"
+                class="text-slate-400 hover:text-pizarra font-bold text-lg px-2">X</button>
+      </div>
+      <h3 id="modal-titulo" class="text-xl font-extrabold text-pizarra"></h3>
+      <span id="modal-fecha" class="block text-xs text-slate-500"></span>
+      <p id="modal-cuerpo" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+    </div>
+  </div>
+
+  <!-- NOTIFICACION FLOTANTE -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-pizarra text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-rana"></div>
+
+  <!-- IMPORTAR DATOS MODULARES -->
+  <script src="datos.js"></script>
+
+  <script>
+    let filtroEstamentoActual = "Todos";
+
+    function mostrarToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+
+    function copiarTexto(texto) {
+      navigator.clipboard.writeText(texto);
+      mostrarToast("Copiado al portapapeles: " + texto);
+    }
+
+    function cambiarSeccion(id) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("sec-" + id).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const activo = btn.dataset.tab === id;
+        btn.classList.toggle("border-fogata", activo);
+        btn.classList.toggle("bg-white/10", activo);
+        btn.classList.toggle("border-transparent", !activo);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function inicializarConfig() {
+      const c = DATOS_CEB.config;
+      document.getElementById("header-titulo").textContent = c.nombreCompleto;
+      document.getElementById("header-subtitulo").textContent = c.universidad;
+      document.getElementById("hero-titulo").textContent = c.nombreCompleto;
+      document.getElementById("hero-desc").textContent = c.descripcionHero;
+      document.getElementById("contacto-correo-texto").textContent = c.correo;
+
+      ["header-logo-ceb", "hero-logo-ceb"].forEach(id => document.getElementById(id).src = c.logoCeb);
+      ["header-logo-bio", "hero-logo-bio"].forEach(id => document.getElementById(id).src = c.logoBiologia);
+
+      const redes = document.getElementById("bloque-redes");
+      if (c.instagram) {
+        redes.innerHTML += `<a href="${c.instagram}" target="_blank" class="bg-rana text-pizarra font-bold text-xs px-4 py-2 rounded-xl hover:opacity-90 transition">Instagram Oficial</a>`;
+      }
+      if (c.formularioContacto) {
+        redes.innerHTML += `<a href="${c.formularioContacto}" target="_blank" class="bg-fogata text-white font-bold text-xs px-4 py-2 rounded-xl hover:opacity-90 transition">Formulario Externo</a>`;
+      }
+    }
+
+    function renderizarNoticias() {
+      const grid = document.getElementById("grid-noticias");
+      grid.innerHTML = DATOS_CEB.noticias.map(n => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between hover:border-bio transition">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold px-2.5 py-0.5 rounded-full bg-rana-light text-rana-dark">${n.categoria}</span>
+              <span class="text-slate-400">${n.fecha}</span>
+            </div>
+            <h3 class="font-extrabold text-base text-pizarra leading-snug">${n.titulo}</h3>
+            <p class="text-sm text-slate-600 line-clamp-3">${n.resumen}</p>
+          </div>
+          <button onclick="abrirNoticia(${n.id})" class="mt-4 text-left text-xs font-bold text-fogata hover:text-fogata-dark">
+            Leer comunicado completo &rarr;
+          </button>
+        </article>
+      `).join("");
+    }
+
+    function abrirNoticia(id) {
+      const n = DATOS_CEB.noticias.find(item => item.id === id);
+      if (!n) return;
+      document.getElementById("modal-cat").textContent = n.categoria;
+      document.getElementById("modal-titulo").textContent = n.titulo;
+      document.getElementById("modal-fecha").textContent = "Publicado: " + n.fecha;
+      document.getElementById("modal-cuerpo").textContent = n.contenido;
+      const m = document.getElementById("modal-noticia");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function cerrarModal(e) {
+      if (e.target.id === "modal-noticia") {
+        e.target.classList.add("hidden");
+        e.target.classList.remove("flex");
+      }
+    }
+
+    function renderizarFiltrosJerarquia() {
+      const estamentos = ["Todos", "Directivas", "Docentes", "Administrativos", "Movimiento Estudiantil"];
+      document.getElementById("filtros-estamento").innerHTML = estamentos.map(est => `
+        <button onclick="filtroEstamentoActual='${est}'; renderizarFiltrosJerarquia(); renderizarJerarquia();"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${filtroEstamentoActual === est ? 'bg-bio text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+          ${est}
+        </button>
+      `).join("");
+    }
+
+    function obtenerIniciales(nombre) {
+      return nombre.split(" ").slice(0, 2).map(p => p[0]).join("").toUpperCase();
+    }
+
+    function renderizarJerarquia() {
+      const q = document.getElementById("buscador-jerarquia").value.toLowerCase();
+      const filtrados = DATOS_CEB.jerarquia.filter(p => {
+        const coincideEst = filtroEstamentoActual === "Todos" || p.estamento === filtroEstamentoActual;
+        const coincideTxt = (p.nombre + p.cargo + p.funciones + p.ubicacion).toLowerCase().includes(q);
+        return coincideEst && coincideTxt;
+      });
+
+      const badgeColor = {
+        "Directivas": "bg-fogata-light text-fogata-dark",
+        "Docentes": "bg-bio-light text-bio-dark",
+        "Administrativos": "bg-slate-100 text-slate-700",
+        "Movimiento Estudiantil": "bg-rana-light text-rana-dark"
+      };
+
+      document.getElementById("contenedor-jerarquia").innerHTML = filtrados.map(p => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-start gap-3.5">
+            <div class="relative w-14 h-14 shrink-0">
+              <img src="${p.foto}" alt="${p.nombre}" class="w-14 h-14 rounded-full object-cover border-2 border-bio/30"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="hidden w-14 h-14 rounded-full bg-pizarra text-rana font-extrabold text-sm items-center justify-center">
+                ${obtenerIniciales(p.nombre)}
+              </div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badgeColor[p.estamento] || 'bg-slate-100'}">${p.estamento}</span>
+              <h3 class="font-extrabold text-base text-pizarra mt-1">${p.nombre}</h3>
+              <p class="text-xs font-semibold text-bio-dark">${p.cargo}</p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${p.funciones}</p>
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-slate-500">Ubicación: <strong class="text-slate-700">${p.ubicacion}</strong></span>
+            <button onclick="copiarTexto('${p.correo}')" class="bg-bio-light hover:bg-bio hover:text-white text-bio-dark font-bold px-2.5 py-1 rounded-lg transition">
+              ${p.correo}
+            </button>
+          </div>
+        </div>
+      `).join("") || `<p class="text-sm text-slate-500 col-span-2 text-center py-8">No se encontraron cargos con ese filtro.</p>`;
+    }
+
+    function renderizarMesas() {
+      document.getElementById("grid-mesas").innerHTML = DATOS_CEB.mesas.map(m => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 border-l-4 border-l-rana">
+          <span class="text-xs font-bold uppercase tracking-wide text-rana-dark">${m.enfoque}</span>
+          <h3 class="text-lg font-extrabold text-pizarra">${m.nombre}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">${m.funciones}</p>
+          <div class="bg-slate-50 p-3 rounded-xl text-xs space-y-1">
+            <div><strong class="text-pizarra">Articulación:</strong> <span class="text-slate-600">${m.responsables}</span></div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-slate-500">${m.contacto}</span>
+              <button onclick="copiarTexto('${m.contacto}')" class="text-fogata font-bold hover:underline">Copiar correo</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderizarEncuestas() {
+      document.getElementById("grid-encuestas").innerHTML = DATOS_CEB.encuestas.map(enc => {
+        const votoGuardado = localStorage.getItem("voto_" + enc.id);
+        const total = enc.opciones.reduce((acc, o) => acc + o.votos, 0) + (votoGuardado !== null ? 1 : 0);
+
+        const opcionesHtml = enc.opciones.map((op, idx) => {
+          const votosReales = op.votos + (String(idx) === votoGuardado ? 1 : 0);
+          const pct = total > 0 ? Math.round((votosReales / total) * 100) : 0;
+
+          if (votoGuardado !== null) {
+            return `
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="${String(idx) === votoGuardado ? 'text-bio-dark font-extrabold' : 'text-slate-700'}">${op.texto}</span>
+                  <span>${pct}% (${votosReales})</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                  <div class="h-full ${String(idx) === votoGuardado ? 'bg-fogata' : 'bg-bio'}" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <button onclick="votarEncuesta('${enc.id}', ${idx})"
+                    class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-bio hover:bg-bio-light/50 text-xs sm:text-sm font-medium transition">
+              ${op.texto}
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="text-[11px] font-bold text-fogata uppercase">${enc.cierre}</span>
+              <h3 class="font-extrabold text-base text-pizarra">${enc.titulo}</h3>
+              <p class="text-xs text-slate-600">${enc.descripcion}</p>
+            </div>
+            <div class="space-y-2.5">${opcionesHtml}</div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+              <span>Total participaciones: ${total}</span>
+              ${enc.linkExterno ? `<a href="${enc.linkExterno}" target="_blank" class="text-bio-dark font-bold hover:underline">Formulario amplio &rarr;</a>` : ''}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function votarEncuesta(id, idx) {
+      localStorage.setItem("voto_" + id, String(idx));
+      renderizarEncuestas();
+      mostrarToast("Voto registrado. Gracias por participar.");
+    }
+
+    function renderizarFaqs() {
+      const q = document.getElementById("buscador-faq").value.toLowerCase();
+      const filtradas = DATOS_CEB.faqs.filter(f => (f.pregunta + f.respuesta + f.categoria).toLowerCase().includes(q));
+      document.getElementById("lista-faqs").innerHTML = filtradas.map(f => `
+        <details class="group bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <summary class="list-none cursor-pointer flex items-center justify-between gap-3 font-bold text-sm sm:text-base text-pizarra">
+            <div>
+              <span class="text-[11px] font-bold text-bio-dark uppercase block mb-0.5">${f.categoria}</span>
+              ${f.pregunta}
+            </div>
+            <span class="text-fogata font-extrabold text-lg group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">${f.respuesta}</p>
+        </details>
+      `).join("");
+    }
+
+    function enviarCorreoContacto(e) {
+      e.preventDefault();
+      const nombre = document.getElementById("contacto-nombre").value || "Estudiante de Biología";
+      const asunto = document.getElementById("contacto-asunto").value;
+      const mensaje = document.getElementById("contacto-mensaje").value;
+      const cuerpo = `Hola CEB,\n\nSoy ${nombre}.\n\n${mensaje}`;
+      window.location.href = `mailto:${DATOS_CEB.config.correo}?subject=${encodeURIComponent("[Web CEB] " + asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    }
+
+    inicializarConfig();
+    renderizarNoticias();
+    renderizarFiltrosJerarquia();
+    renderizarJerarquia();
+    renderizarMesas();
+    renderizarEncuestas();
+    renderizarFaqs();
+  </script>
+</body>
+</html>

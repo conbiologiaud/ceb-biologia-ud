@@ -16,32 +16,64 @@ const DATOS_CEB = {
     descripcionHero: "Espacio autónomo de representación, articulación y comunicación del estudiantado del Proyecto Curricular de Biología."
   },
 
-  // 2. NOTICIAS Y COMUNICADOS
-  // Para agregar una noticia nueva, copia desde { hasta }, y pegala arriba de las demas.
+// 2. NOTICIAS Y COMUNICADOS
+  // 
   noticias: [
     {
       id: 1,
-      titulo: "Asamblea General de Estudiantes de Biología",
-      fecha: "2026-12-12",
-      categoria: "Asamblea",
-      resumen: "Convocatoria abierta para revisar el calendario académico, salidas de campo y elección de delegados a mesas.",
-      contenido: "Invitamos a toda la comunidad estudiantil de Biología a participar en nuestra próxima asamblea. Abordaremos el estado de los laboratorios, presupuesto para salidas de campo del próximo semestre y la articulación con las mesas de trabajo de la facultad."
+      titulo: "¡Estrenamos el Portal Web Oficial del CEB!",
+      fecha: "2026-12-10",
+      categoria: "Comunidad CEB",
+      resumen: "Ya está al aire nuestra plataforma estudiantil para consultar boletines, calendario académico, directorio de la facultad, encuestas y preguntas frecuentes.",
+      contenido: "Con el objetivo de fortalecer la comunicación y el acceso a la información en el Proyecto Curricular de Biología, lanzamos el portal web oficial del Consejo Estudiantil de Biología (CEB).\n\nEn este espacio podrás mantenerte al día con los comunicados oficiales, revisar el conducto regular y los correos de las dependencias de la Universidad Distrital, participar en encuestas estudiantiles y enviarnos tus inquietudes directamente desde el celular o el computador."
     },
     {
       id: 2,
-      titulo: "Apertura de convocatorias para Mesas de Trabajo",
-      fecha: "2026-12-10",
-      categoria: "Participación",
-      resumen: "Únete a la Mesa de Género, Mesa de Infraestructura o Mesa Académica para construir propuestas desde el estudiantado.",
-      contenido: "Las mesas de trabajo son espacios abiertos donde cualquier estudiante puede aportar. No necesitas tener experiencia previa en representación; puedes revisar las funciones de cada mesa en la pestaña correspondiente y escribirnos."
+      titulo: "BIOlimpiadas Navideñas: integración y juegos en Maca B",
+      fecha: "2026-12-11",
+      categoria: "Bienestar e Integración",
+      resumen: "Este viernes 11 de diciembre a las 9:00 a. m. en Maca B nos encontramos para compartir juegos, actividades decembrinas y premiación al equipo ganador.",
+      contenido: "Desde el Consejo Estudiantil de Biología invitamos a toda la comunidad estudiantil, sin importar el semestre que estén cursando, a participar en nuestras BIOlimpiadas Navideñas.\n\nDetalles del encuentro:\n- Fecha: Viernes 11 de diciembre de 2026\n- Hora: 9:00 a. m.\n- Lugar: Sede Macarena B (Maca B)\n\nSerá una mañana de integración, retos recreativos y espíritu decembrino con premio especial para el equipo ganador. ¡Los esperamos con toda la energía!"
     },
     {
       id: 3,
-      titulo: "Directorio actualizado de docentes y conducto regular",
-      fecha: "2026-12-08",
-      categoria: "Información",
-      resumen: "Ya puedes consultar los correos institucionales y funciones de coordinación, decanatura y representantes.",
-      contenido: "Con el objetivo de facilitar tus trámites académicos, solicitudes de laboratorios y seguimiento de casos, hemos recopilado los canales oficiales de atención en la sección de Mapa y Directorio."
+      titulo: "Última Asamblea Informativa del Año",
+      fecha: "2026-12-11",
+      categoria: "Asamblea",
+      resumen: "Nos reunimos este viernes 11 de diciembre a las 12:30 p. m. en Maca B para conversar sobre el Nuevo Plan de Estudios, infraestructura, representación y salidas de campo.",
+      contenido: "Convocamos a todo el estudiantado de Biología a participar en nuestra última asamblea informativa del año, un espacio abierto para dialogar sobre la situación actual de la universidad y nuestro proyecto curricular.\n\nPuntos principales a tratar:\n- Nuevo Plan de Estudios\n- Infraestructura y laboratorios\n- Representación estudiantil\n- Garantías y planeación de Salidas de Campo\n\nFecha: Viernes 11 de diciembre de 2026\nHora: 12:30 p. m.\nLugar: Sede Macarena B (Maca B)"
+    },
+    {
+      id: 4,
+      titulo: "Ceremonia de Graduación FCMN 2026",
+      fecha: "2026-12-11",
+      categoria: "Grados",
+      resumen: "Felicitamos a nuestros nuevos egresados y egresadas. La ceremonia se realizará este viernes 11 de diciembre a las 3:00 p. m. en el Auditorio Fundadores.",
+      contenido: "La Rectoría, la Vicerrectoría Académica, la Decanatura, la Secretaría Académica y las Coordinaciones de la Facultad de Ciencias Matemáticas y Naturales (FCMN) realizan la ceremonia de graduación.\n\nInformación logística para graduandos e invitados:\n- Fecha: Viernes 11 de diciembre de 2026\n- Hora: 3:00 p. m.\n- Lugar: Auditorio Fundadores - Sede La Candelaria (Calle 12 No. 4-30, entrada principal)\n\nRecomendaciones importantes:\n- Se agradece puntual asistencia.\n- No se permite el ingreso de niños menores de siete (7) años.\n- La sede no cuenta con servicio de parqueadero."
+    },
+    {
+      id: 5,
+      titulo: "Cierre de clases e inicio de vacaciones de fin de año",
+      fecha: "2026-12-11",
+      categoria: "Académico",
+      resumen: "Finalizan las actividades académicas del periodo actual y entramos en receso. Revisa las fechas clave de preinscripción y matrículas antes de desconectarte.",
+      contenido: "A partir del viernes 11 de diciembre culminan las clases del semestre y damos inicio al periodo de vacaciones de fin de año.\n\nDesde el CEB les deseamos un excelente descanso tras el cierre de laboratorios, entregas finales y salidas de campo. Antes de desconectarse por completo, recuerden revisar en nuestra sección de noticias las fechas de preinscripción de espacios académicos (del 15 al 19 de diciembre) para evitar contratiempos en el periodo 2027-1."
+    },
+    {
+      id: 6,
+      titulo: "Calendario Académico Pre 2027-1 y Semestre 2027-1",
+      fecha: "2026-12-10",
+      categoria: "Calendario UD",
+      resumen: "Consulta todas las fechas oficiales de preinscripción, pagos, inscripción de asignaturas por Cóndor, inicio de clases y cortes evaluativos para 2027-1.",
+      contenido: "Compartimos el cronograma oficial de procesos previos y desarrollo académico para el primer semestre de 2027:\n\nFECHAS PRE 2027-1:\n- Preinscripción de espacios académicos: 15 al 19 de diciembre de 2026\n- Generación de recibos (seguro estudiantil matrícula 0) y listados de reingresos/transferencias: 16 de diciembre de 2026\n- Pago ordinario: 16 de diciembre de 2026 al 18 de enero de 2027\n- Pago extraordinario: 19 al 27 de enero de 2027\n- Inscripción automática (pago ordinario) y publicación de horarios: 19 de enero de 2027\n- Inscripción de materias por facultades: 20 al 25 de enero de 2027\n- Inscripción todas las facultades (segunda lengua, electivas y cátedra): 26 al 29 de enero de 2027\n- Adiciones, cancelaciones y cambios de grupo (vía Cóndor): 20 al 29 de enero de 2027\n- Solicitud de aplazamiento de semestre: 1 al 11 de febrero de 2027\n\nCALENDARIO SEMESTRE 2027-1:\n- Inicio de clases: 1 de febrero de 2027\n- Receso de Semana Santa: 22 al 27 de marzo de 2027\n- Cierre Primer Corte: 3 de abril de 2027\n- Publicación oferta intersemestrales: 19 de abril de 2027\n- Cierre Segundo Corte: 29 de mayo de 2027\n- Cierre Tercer Corte: 5 de junio de 2027\n- Habilitaciones: 8 al 12 de junio de 2027\n- Cierre de Semestre: 14 de junio de 2027\n- Inicio intersemestrales 2027-2: 21 de junio de 2027\n- Inicio periodo 2027-3: 2 de agosto de 2027"
+    },
+    {
+      id: 7,
+      titulo: "Proceso de Inscripción Saber Pro y Saber TyT 2027-1",
+      fecha: "2026-12-10",
+      categoria: "Saber Pro",
+      resumen: "Si ya cursaste y aprobaste al menos el 75 % de tus créditos, revisa los plazos y pasos de la Circular N.° 029-2026 para presentar el examen el 23 de mayo de 2027.",
+      contenido: "De acuerdo con la Circular N.° 029-2026 de la Vicerrectoría de Formación, se abre el proceso de inscripción para los exámenes Saber Pro y Saber TyT del primer semestre de 2027 (en Colombia o en el exterior), cuya aplicación será el 23 de mayo de 2027.\n\nREQUISITO:\nHaber cursado y aprobado al menos el 75 % de los créditos académicos del plan de estudios (Decreto 4216 de 2009).\n\nFECHAS CLAVE:\n- Solicitud de registro y actualización de datos ante Coordinación: 7 de diciembre de 2026 al 12 de febrero de 2027.\n- Cargue en Prisma por Coordinación, recepción de usuario/clave ICFES, pago e inscripción (Periodo Ordinario): 12 de enero al 12 de febrero de 2027.\n- Registro, pago e inscripción (Periodo Extraordinario): 15 al 26 de febrero de 2027.\n\nPASOS A SEGUIR:\n1. Acércate a la Coordinación de Biología para verificar y actualizar tus datos personales, de contacto y documento de identidad, y solicitar tu registro.\n2. Cuando el ICFES envíe el usuario y la clave temporal a tu correo institucional, ingresa al aplicativo Prisma y completa los datos académicos, personales y socioeconómicos.\n3. Genera la referencia de pago en Prisma (el valor oficial se consulta directamente en la web del ICFES) y realiza el pago.\n4. Verifica en la plataforma que tu inscripción haya quedado confirmada exitosamente."
     }
   ],
 

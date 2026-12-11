@@ -13,11 +13,13 @@ const DATOS_CEB = {
     correo: "conbiologiaud@gmail.com",
     instagram: "https://www.instagram.com/consejobioud?hvrq=cHpzNzFrNjE2ZDZh",
     formularioContacto: "",
-    mapaEnConstruccion: true, // Cambia a false cuando tengas listo el directorio
+    mapaEnConstruccion: true,  // Cambia a false cuando este listo el directorio
+    mesasEnConstruccion: true, // Cambia a false cuando este lista la info de mesas
+    faqsEnConstruccion: true,  // Cambia a false cuando este listas las preguntas
     imagenConstruccion: "img/perro-constructor.jpg",
     descripcionHero: "Espacio autónomo de representación, articulación y comunicación del estudiantado del Proyecto Curricular de Biología."
   },
-
+  
 // 2. NOTICIAS Y COMUNICADOS
   // 
   noticias: [

@@ -118,8 +118,9 @@
     </section>
 
     <!-- SECCION 2: MAPA JERARQUICO Y DIRECTORIO -->
+<!-- SECCION 2: MAPA JERARQUICO Y DIRECTORIO -->
     <section id="sec-mapa" class="tab-panel space-y-6">
-      <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+      <div id="cabecera-mapa" class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-fogata">Estructura Institucional y Estudiantil</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-pizarra">Mapa de Cargos, Funciones y Contactos</h2>
@@ -134,15 +135,16 @@
         </div>
       </div>
 
-      <!-- VISUALIZACION JERARQUICA -->
+            <!-- VISUALIZACION JERARQUICA -->
       <div id="contenedor-jerarquia" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
+
 
     <!-- SECCION 3: MESAS DE TRABAJO -->
     <section id="sec-mesas" class="tab-panel space-y-6">
       <div class="bg-rana-light border border-rana/40 p-5 sm:p-6 rounded-2xl">
         <h2 class="text-xl sm:text-2xl font-extrabold text-pizarra">Mesas de Trabajo y Articulación</h2>
-        <p class="text-sm text-slate-700 mt-1">Espacios abiertos de organización estudiantil para construir soluciones en género, infraestructura, academia y bienestar.</p>
+        <p class="text-sm text-slate-700 mt-1">Espacios de organización estudiantil en el proyecto curricular y la facultad. Esta sección se irá ampliando a medida que se consoliden las delegaciones y nuevas mesas.</p>
       </div>
       <div id="grid-mesas" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
@@ -183,12 +185,11 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Asunto</label>
-              <select id="contacto-asunto" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-bio">
-                <option value="Consulta Académica">Consulta Académica / Conducto Regular</option>
-                <option value="Propuesta Asamblea">Propuesta para Asamblea o Mesa</option>
-                <option value="Reporte Infraestructura">Reporte de Laboratorios o Infraestructura</option>
-                <option value="Otro tema">Otro mensaje al CEB</option>
-              </select>
+              <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Asunto</label>
+              <input id="contacto-asunto" type="text" required placeholder="Escribe el asunto de tu mensaje..."
+                     class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-bio" />
+              </div>
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Mensaje</label>
@@ -220,7 +221,7 @@
           </div>
 
           <div class="text-xs text-slate-400 border-t border-white/10 pt-4">
-            Proyecto Curricular de Biología - Facultad de Ciencias y Educación - Universidad Distrital Francisco José de Caldas.
+            Proyecto Curricular de Biología - Facultad de Ciencias Matemáticas y Naturales - Universidad Distrital Francisco José de Caldas.
           </div>
         </div>
       </div>
@@ -369,7 +370,37 @@ function abrirNoticia(id) {
       return nombre.split(" ").slice(0, 2).map(p => p[0]).join("").toUpperCase();
     }
 
-    function renderizarJerarquia() {
+function renderizarJerarquia() {
+      const cabecera = document.getElementById("cabecera-mapa");
+      const contenedor = document.getElementById("contenedor-jerarquia");
+
+      if (DATOS_CEB.config.mapaEnConstruccion) {
+        cabecera.classList.add("hidden");
+        contenedor.className = "flex justify-center";
+        contenedor.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm max-w-lg w-full text-center space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-fogata-light text-fogata-dark text-xs font-bold uppercase tracking-wide">
+              En proceso de construcción
+            </span>
+            <img src="${DATOS_CEB.config.imagenConstruccion}" alt="Sección en construcción"
+                 class="w-52 h-52 sm:w-60 sm:h-60 object-cover mx-auto rounded-2xl border-4 border-rana shadow-md" />
+            <h3 class="text-xl font-extrabold text-pizarra">Estamos mapeando la Universidad Distrital</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Actualmente estamos recopilando y verificando la información pública, cargos, funciones y correos institucionales de directivas, docentes, administrativos y movimiento estudiantil de la FCMN.
+            </p>
+            <div class="pt-2">
+              <button onclick="cambiarSeccion('contacto')" class="bg-bio hover:bg-bio-dark text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition">
+                ¿Tienes datos para aportar? Escríbenos
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      cabecera.classList.remove("hidden");
+      contenedor.className = "grid grid-cols-1 md:grid-cols-2 gap-4";
+
       const q = document.getElementById("buscador-jerarquia").value.toLowerCase();
       const filtrados = DATOS_CEB.jerarquia.filter(p => {
         const coincideEst = filtroEstamentoActual === "Todos" || p.estamento === filtroEstamentoActual;
@@ -384,7 +415,7 @@ function abrirNoticia(id) {
         "Movimiento Estudiantil": "bg-rana-light text-rana-dark"
       };
 
-      document.getElementById("contenedor-jerarquia").innerHTML = filtrados.map(p => `
+      contenedor.innerHTML = filtrados.map(p => `
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
           <div class="flex items-start gap-3.5">
             <div class="relative w-14 h-14 shrink-0">
@@ -411,74 +442,32 @@ function abrirNoticia(id) {
       `).join("") || `<p class="text-sm text-slate-500 col-span-2 text-center py-8">No se encontraron cargos con ese filtro.</p>`;
     }
 
-    function renderizarMesas() {
-      document.getElementById("grid-mesas").innerHTML = DATOS_CEB.mesas.map(m => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 border-l-4 border-l-rana">
-          <span class="text-xs font-bold uppercase tracking-wide text-rana-dark">${m.enfoque}</span>
-          <h3 class="text-lg font-extrabold text-pizarra">${m.nombre}</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">${m.funciones}</p>
-          <div class="bg-slate-50 p-3 rounded-xl text-xs space-y-1">
-            <div><strong class="text-pizarra">Articulación:</strong> <span class="text-slate-600">${m.responsables}</span></div>
-            <div class="flex items-center justify-between pt-1">
-              <span class="text-slate-500">${m.contacto}</span>
-              <button onclick="copiarTexto('${m.contacto}')" class="text-fogata font-bold hover:underline">Copiar correo</button>
-            </div>
+    function renderizarEncuestas() {
+      document.getElementById("grid-encuestas").innerHTML = DATOS_CEB.encuestas.map(enc => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-5 border-t-4 border-t-bio">
+          <div class="space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-bio-light text-bio-dark text-xs font-bold">
+              ${enc.estado || "Encuesta Abierta"}
+            </span>
+            <h3 class="font-extrabold text-lg text-pizarra">${enc.titulo}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">${enc.descripcion}</p>
+            ${enc.temas && enc.temas.length ? `
+              <div class="bg-slate-50 p-3.5 rounded-xl space-y-1.5">
+                <span class="block text-xs font-bold text-pizarra">Aspectos que evalúa este formulario:</span>
+                <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+                  ${enc.temas.map(t => `<li>${t}</li>`).join("")}
+                </ul>
+              </div>
+            ` : ""}
+          </div>
+          <div class="pt-2">
+            <a href="${enc.linkExterno}" target="_blank" rel="noopener noreferrer"
+               class="block w-full text-center bg-fogata hover:bg-fogata-dark text-white font-bold text-sm py-3 px-4 rounded-xl transition shadow-sm">
+              Diligenciar encuesta oficial &rarr;
+            </a>
           </div>
         </div>
       `).join("");
-    }
-
-    function renderizarEncuestas() {
-      document.getElementById("grid-encuestas").innerHTML = DATOS_CEB.encuestas.map(enc => {
-        const votoGuardado = localStorage.getItem("voto_" + enc.id);
-        const total = enc.opciones.reduce((acc, o) => acc + o.votos, 0) + (votoGuardado !== null ? 1 : 0);
-
-        const opcionesHtml = enc.opciones.map((op, idx) => {
-          const votosReales = op.votos + (String(idx) === votoGuardado ? 1 : 0);
-          const pct = total > 0 ? Math.round((votosReales / total) * 100) : 0;
-
-          if (votoGuardado !== null) {
-            return `
-              <div class="space-y-1">
-                <div class="flex justify-between text-xs font-semibold">
-                  <span class="${String(idx) === votoGuardado ? 'text-bio-dark font-extrabold' : 'text-slate-700'}">${op.texto}</span>
-                  <span>${pct}% (${votosReales})</span>
-                </div>
-                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                  <div class="h-full ${String(idx) === votoGuardado ? 'bg-fogata' : 'bg-bio'}" style="width: ${pct}%"></div>
-                </div>
-              </div>
-            `;
-          }
-          return `
-            <button onclick="votarEncuesta('${enc.id}', ${idx})"
-                    class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-bio hover:bg-bio-light/50 text-xs sm:text-sm font-medium transition">
-              ${op.texto}
-            </button>
-          `;
-        }).join("");
-
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <span class="text-[11px] font-bold text-fogata uppercase">${enc.cierre}</span>
-              <h3 class="font-extrabold text-base text-pizarra">${enc.titulo}</h3>
-              <p class="text-xs text-slate-600">${enc.descripcion}</p>
-            </div>
-            <div class="space-y-2.5">${opcionesHtml}</div>
-            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-              <span>Total participaciones: ${total}</span>
-              ${enc.linkExterno ? `<a href="${enc.linkExterno}" target="_blank" class="text-bio-dark font-bold hover:underline">Formulario amplio &rarr;</a>` : ''}
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function votarEncuesta(id, idx) {
-      localStorage.setItem("voto_" + id, String(idx));
-      renderizarEncuestas();
-      mostrarToast("Voto registrado. Gracias por participar.");
     }
 
     function renderizarFaqs() {

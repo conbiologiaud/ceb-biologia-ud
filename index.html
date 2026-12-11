@@ -229,16 +229,30 @@
   </main>
 
   <!-- MODAL PARA LEER NOTICIA COMPLETA -->
-  <div id="modal-noticia" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs p-4 items-center justify-center" onclick="cerrarModal(event)">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between">
+  <div id="modal-noticia" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm p-4 items-center justify-center" onclick="cerrarModal(event)">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-xl overflow-hidden" onclick="event.stopPropagation()">
+      <!-- Cabecera fija con boton X siempre visible -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 shrink-0 bg-white">
         <span id="modal-cat" class="text-xs font-bold px-2.5 py-1 rounded-full bg-bio-light text-bio-dark"></span>
-        <button onclick="document.getElementById('modal-noticia').classList.add('hidden'); document.getElementById('modal-noticia').classList.remove('flex');"
-                class="text-slate-400 hover:text-pizarra font-bold text-lg px-2">X</button>
+        <button onclick="cerrarNoticia()" aria-label="Cerrar"
+                class="w-8 h-8 rounded-full bg-slate-100 hover:bg-fogata hover:text-white text-slate-600 font-bold text-sm flex items-center justify-center transition">
+          X
+        </button>
       </div>
-      <h3 id="modal-titulo" class="text-xl font-extrabold text-pizarra"></h3>
-      <span id="modal-fecha" class="block text-xs text-slate-500"></span>
-      <p id="modal-cuerpo" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+
+      <!-- Cuerpo desplazable hacia abajo -->
+      <div class="p-6 overflow-y-auto overscroll-contain space-y-3">
+        <h3 id="modal-titulo" class="text-xl font-extrabold text-pizarra leading-snug"></h3>
+        <span id="modal-fecha" class="block text-xs font-medium text-slate-400"></span>
+        <p id="modal-cuerpo" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line pt-1"></p>
+      </div>
+
+      <!-- Pie fijo para cerrar comodo desde el celular -->
+      <div class="px-6 py-3 border-t border-slate-100 bg-slate-50 shrink-0 flex justify-end">
+        <button onclick="cerrarNoticia()" class="bg-pizarra hover:bg-bio-dark text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+          Cerrar comunicado
+        </button>
+      </div>
     </div>
   </div>
 
@@ -315,7 +329,7 @@
       `).join("");
     }
 
-    function abrirNoticia(id) {
+function abrirNoticia(id) {
       const n = DATOS_CEB.noticias.find(item => item.id === id);
       if (!n) return;
       document.getElementById("modal-cat").textContent = n.categoria;
@@ -325,12 +339,19 @@
       const m = document.getElementById("modal-noticia");
       m.classList.remove("hidden");
       m.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function cerrarNoticia() {
+      const m = document.getElementById("modal-noticia");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+      document.body.style.overflow = "";
     }
 
     function cerrarModal(e) {
       if (e.target.id === "modal-noticia") {
-        e.target.classList.add("hidden");
-        e.target.classList.remove("flex");
+        cerrarNoticia();
       }
     }
 

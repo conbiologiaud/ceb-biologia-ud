@@ -3,16 +3,18 @@
 // ============================================================================
 
 const DATOS_CEB = {
-  // 1. CONFIGURACION GENERAL Y LOGOS
+// 1. CONFIGURACION GENERAL Y LOGOS
   config: {
     nombreCorto: "CEB - UD",
     nombreCompleto: "Consejo Estudiantil de Biología",
     universidad: "Universidad Distrital Francisco José de Caldas",
-    logoCeb: "img/logo-ceb.png",           // Ruta de logo de las ranas
-    logoBiologia: "img/logo-biologia.png", // Ruta de logo del programa
+    logoCeb: "img/logo-ceb.png",
+    logoBiologia: "img/logo-biologia.png",
     correo: "conbiologiaud@gmail.com",
-    instagram: "https://instagram.com/",
-    formularioContacto: "", // 
+    instagram: "https://www.instagram.com/consejobioud?hvrq=cHpzNzFrNjE2ZDZh",
+    formularioContacto: "",
+    mapaEnConstruccion: true, // Cambia a false cuando tengas listo el directorio
+    imagenConstruccion: "img/perro-constructor.jpg",
     descripcionHero: "Espacio autónomo de representación, articulación y comunicación del estudiantado del Proyecto Curricular de Biología."
   },
 
@@ -138,63 +140,50 @@ const DATOS_CEB = {
   // 4. MESAS DE TRABAJO DE LA UNIVERSIDAD Y EL PROGRAMA
   mesas: [
     {
-      nombre: "Mesa de Género y Diversidades",
-      enfoque: "Prevención, acompañamiento y protocolos VBG",
-      responsables: "Delegadas estudiantiles CEB y colectivo de género",
+      nombre: "Mesa de Infraestructura",
+      enfoque: "Laboratorios, colecciones y espacios físicos",
+      responsables: "Estudiantes delegados del Proyecto Curricular de Biología",
       contacto: "conbiologiaud@gmail.com",
-      funciones: "Acompañamiento inicial en rutas de atención contra violencias basadas en género, pedagogía en el programa y seguimiento a protocolos institucionales."
+      funciones: "Seguimiento al estado de los laboratorios, equipos, reactivos, colecciones biológicas, salones y condiciones físicas de las sedes donde desarrolla actividades el programa."
     },
     {
-      nombre: "Mesa de Infraestructura y Laboratorios",
-      enfoque: "Equipos, reactivos, colecciones y espacios físicos",
-      responsables: "Comisión de infraestructura CEB",
+      nombre: "Mesa de Género",
+      enfoque: "Equidad, prevención y acompañamiento",
+      responsables: "Estudiantes delegados del Proyecto Curricular de Biología",
       contacto: "conbiologiaud@gmail.com",
-      funciones: "Diagnóstico del estado de laboratorios, herbarios, colecciones biológicas, salones y gestión de mantenimiento ante la facultad."
+      funciones: "Articulación estudiantil para la pedagogía, prevención de violencias basadas en género, difusión de rutas institucionales de atención y construcción de espacios seguros en la facultad."
     },
     {
-      nombre: "Mesa Académica y Curricular",
-      enfoque: "Plan de estudios, créditos y salidas de campo",
-      responsables: "Representantes curriculares y monitores",
+      nombre: "Mesa de Reglamentación",
+      enfoque: "Normativa universitaria y garantías estudiantiles",
+      responsables: "Estudiantes delegados del Proyecto Curricular de Biología",
       contacto: "conbiologiaud@gmail.com",
-      funciones: "Análisis de mallas curriculares, revisión de syllabus, garantías para salidas de campo y apoyo en procesos de acreditación."
+      funciones: "Revisión y análisis de estatutos, acuerdos académicos, reglamentos estudiantiles y normativas internas para defender los derechos y el debido proceso del estudiantado."
     },
     {
-      nombre: "Mesa de Bienestar y Permanencia",
-      enfoque: "Apoyo alimentario, salud mental y matrículas",
-      responsables: "Comisión de bienestar CEB",
+      nombre: "Mesa de Ciencia",
+      enfoque: "Investigación, semilleros y divulgación",
+      responsables: "Estudiantes delegados del Proyecto Curricular de Biología",
       contacto: "conbiologiaud@gmail.com",
-      funciones: "Articulación con Bienestar Institucional para difundir apoyos socioeconómicos, reliquidaciones, servicio médico y acompañamiento psicosocial."
+      funciones: "Fomento de la participación estudiantil en investigación, articulación entre semilleros, apoyo a eventos académicos y fortalecimiento de la proyección científica del programa."
     }
   ],
 
   // 5. ENCUESTAS ACTIVAS
-  // Los estudiantes pueden votar directo en la web (se guarda en su navegador)
-  // o abrir un enlace externo si pones uno en linkExterno.
   encuestas: [
     {
-      id: "encuesta-salidas-2027",
-      titulo: "¿Cuál es la principal dificultad que has tenido con las salidas de campo?",
-      descripcion: "Esta consulta nos ayuda a llevar datos concretos al próximo Consejo Curricular.",
-      cierre: "Cierra el 20 de diciembre de 2026",
-      linkExterno: "",
-      opciones: [
-        { texto: "Falta de transporte o demoras en avales", votos: 18 },
-        { texto: "Cruce de fechas entre varias asignaturas", votos: 24 },
-        { texto: "Costos de manutención o equipos personales", votos: 15 },
-        { texto: "No he tenido inconvenientes", votos: 5 }
-      ]
-    },
-    {
-      id: "encuesta-horarios-asamblea",
-      titulo: "¿Qué franja horaria prefieres para las asambleas del CEB?",
-      descripcion: "Queremos garantizar la mayor asistencia posible sin cruzar tus clases.",
-      cierre: "Cierra el 18 de diciembre de 2026",
-      linkExterno: "",
-      opciones: [
-        { texto: "Mediodía (12:00 m. - 2:00 p. m.)", votos: 31 },
-        { texto: "Tarde (4:00 p. m. - 6:00 p. m.)", votos: 14 },
-        { texto: "Modalidad híbrida (presencial + transmisión)", votos: 27 }
-      ]
+      id: "evaluacion-salidas-campo",
+      titulo: "Evaluación de Salidas de Campo",
+      estado: "Encuesta Activa - 100% Anónima",
+      descripcion: "Queremos conocer tu percepción, inquietudes y comentarios sobre las salidas de campo y actividades afines para llevar insumos reales a las instancias del programa. No se recopila nombre ni correo electrónico.",
+      temas: [
+        "Transporte y servicio de buses",
+        "Alimentación durante la salida",
+        "Desarrollo de actividades académicas",
+        "Acompañamiento de monitores",
+        "Trato docente y observaciones generales"
+      ],
+      linkExterno: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=74gT1bBqY0OflNVmRKRZcI6NWLSYgLxHhHuNKaCpGgNURFM0VUVMWFkyQks2SzJSRE5FOUFNV1hCSS4u"
     }
   ],
 
